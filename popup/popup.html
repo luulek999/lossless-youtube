@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Frame Gen</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div>
+      <h1>YouTube Frame Gen</h1>
+      <div class="ver" id="version"></div>
+    </div>
+    <label class="switch big">
+      <input type="checkbox" id="enabled" aria-label="Enable frame generation">
+      <span class="sw"></span><span class="swtxt"></span>
+    </label>
+  </header>
+
+  <main id="panels">
+    <section class="card" aria-labelledby="h-fg">
+      <h2 id="h-fg">Frame Generation</h2>
+
+      <div class="row">
+        <label for="type">Type</label>
+        <select id="type">
+          <option value="motion">Motion-compensated</option>
+          <option value="blend">Blend</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="adaptive">Adaptive</option>
+          <option value="fixed">Fixed</option>
+        </select>
+      </div>
+
+      <div class="row" id="rowTarget">
+        <label for="targetFps">Target</label>
+        <div class="spin">
+          <input type="number" id="targetFps" min="30" max="1000" step="1" inputmode="numeric">
+          <div class="spinbtns">
+            <button type="button" data-spin="targetFps" data-dir="1" aria-label="Increase target">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5"/></svg>
+            </button>
+            <button type="button" data-spin="targetFps" data-dir="-1" aria-label="Decrease target">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" id="rowMatch">
+        <label for="matchDisplay">Match display</label>
+        <label class="switch"><input type="checkbox" id="matchDisplay"><span class="sw"></span><span class="swtxt"></span></label>
+      </div>
+
+      <div class="row" id="rowMult">
+        <label for="multiplier">Multiplier</label>
+        <select id="multiplier">
+          <option value="2">x2</option>
+          <option value="3">x3</option>
+          <option value="4">x4</option>
+          <option value="5">x5</option>
+          <option value="6">x6</option>
+        </select>
+      </div>
+
+      <div class="row" id="rowFlow">
+        <label for="flowScale" title="Resolution of the motion search. Higher is more accurate for thin moving text, but uses more GPU.">Flow scale</label>
+        <div class="slider">
+          <input type="range" id="flowScale" min="25" max="100" step="5">
+          <output id="flowVal" for="flowScale"></output>
+        </div>
+      </div>
+
+      <div class="row" id="rowPerf">
+        <label for="performance">Performance</label>
+        <label class="switch"><input type="checkbox" id="performance"><span class="sw"></span><span class="swtxt"></span></label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-more">
+      <h2 id="h-more">Playback</h2>
+
+      <div class="row">
+        <label for="maxSourceFps" title="Videos above this frame rate are left untouched">Skip sources above</label>
+        <div class="spin">
+          <input type="number" id="maxSourceFps" min="0" max="1000" step="1" inputmode="numeric" placeholder="Off">
+          <div class="spinbtns">
+            <button type="button" data-spin="maxSourceFps" data-dir="1" aria-label="Increase limit">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5"/></svg>
+            </button>
+            <button type="button" data-spin="maxSourceFps" data-dir="-1" aria-label="Decrease limit">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="showFps">Show FPS counter</label>
+        <label class="switch"><input type="checkbox" id="showFps"><span class="sw"></span><span class="swtxt"></span></label>
+      </div>
+
+      <div class="row">
+        <label for="compare">Compare with original</label>
+        <label class="switch"><input type="checkbox" id="compare"><span class="sw"></span><span class="swtxt"></span></label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><kbd>Ctrl</kbd>+<kbd>F</kbd> stats while playing &nbsp;&middot;&nbsp; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> on/off &nbsp;&middot;&nbsp; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> compare</p>
+    <button type="button" id="reset" class="textbtn">Reset to defaults</button>
+  </footer>
+
+  <script src="../src/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

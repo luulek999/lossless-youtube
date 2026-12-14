@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "Lossless Youtube",
+  "version": "2.1.0",
+  "description": "Make videos run at flaming FPS! Get rid of the 60-FPS era.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yt-framegen@luulek.local",
+      "strict_min_version": "132.0"
+    }
+  },
+  "permissions": ["storage", "*://www.youtube.com/*", "*://m.youtube.com/*"],
+  "icons": { "48": "icons/icon48.png", "96": "icons/icon96.png" },
+  "browser_action": {
+    "default_title": "Lossless Youtube",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "48": "icons/icon48.png", "96": "icons/icon96.png" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "js": ["src/settings.js", "src/shaders.js", "src/compare.js", "src/overlay.js", "src/engine.js", "src/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
